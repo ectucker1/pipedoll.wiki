@@ -19,6 +19,7 @@ PipeDoll includes both a [Godot Extension](https://docs.godotengine.org/en/stabl
 ## 2 - Rigging a Character
 
 Rigs use Godot’s built-in Skeleton2D and Bone2D nodes. New properties have been added to Bone2D to specify which pose landmarks the bone should track. The bone will be rotated such that it would point from the average position of all start landmarks to the average position of all target landmarks.
+
 1. Create a new 2D scene.
 2. Add a Skeleton2D node.
 3. Add a Bone2D node under the Skeleton2D node. Rename it to Chest.
@@ -55,6 +56,7 @@ The rig should look like this in the editor:
 ## 3 - Recording Motion Data
 
 Recorded motion data is saved to a `.res` file and is independent of your rig.
+
 1. Open the **Motion Capture** tab in the bottom dock.
 2. Press the **Arm** button. After several seconds, a window should pop up which shows your webcam with pose landmarks overlayed.
 3. Press the **Start** button.
@@ -66,6 +68,7 @@ Recorded motion data is saved to a `.res` file and is independent of your rig.
 ## 4 - Baking an Animation
 
 Baking loads your recorded motion data and applies it to your rig.
+
 1. Add an AnimationPlayer node to the scene with your rig.
 2. Open the **Motion Capture** tab in the bottom dock.
 3. Drag your recording file to the Input Path line.
@@ -82,3 +85,7 @@ Your final animation may looks something like this:
 
 - You can delete all the DLLs, models, and other components of PipeDoll before publishing your game – they’re not required to playback the animations in game.
 - This tutorial focused on a humanoid rig, but there's nothing restricting you to that. Rig something else up to your landmarks and see what you can make!
+- Available landmarks can be seen in the graphic below, from [MediaPipe docs](https://github.com/google/mediapipe/blob/master/docs/solutions/pose.md).
+
+![landmarks](https://user-images.githubusercontent.com/5590068/233860702-ebb135a8-a497-4df9-9921-5a1fc104ef80.png)
+
